@@ -1,6 +1,6 @@
 # AI-Assisted Short-Answer Grading Benchmark
 
-BA808 Team 6 at Boston University Questrom School of Business
+BA808 at Boston University Questrom School of Business
 
 This project evaluates how closely Gemini grades short-answer quizzes compared with a team-labeled answer key. The benchmark tests whether a reference answer improves grading, how performance changes on an open-ended SQL question, and when the grader should defer to an instructor. n8n runs the experiment, Google Sheets stores the cases and results, and Google Cloud Vertex AI serves the model.
 
