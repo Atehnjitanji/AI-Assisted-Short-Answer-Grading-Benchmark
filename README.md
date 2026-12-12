@@ -10,7 +10,6 @@ This project evaluates how closely Gemini grades short-answer quizzes compared w
 | --- | --- |
 | [n8n workflow](BA808%20-%20Short%20Answer%20Grading%20%281%29.json) | Importable workflow for running and logging the benchmark |
 | [Golden dataset and results workbook](BA808%20Grading%20Benchmark%20-%20Golden%20Dataset%20%281%29.xlsx) | Gold cases, execution logs, formulas, and charts |
-| [Team memo](BA808%20Team%206%20-%20Memo.docx) | Project rationale, error analysis, and recommendations |
 
 ## Dataset and experiment
 
