@@ -8,7 +8,7 @@ This project evaluates how closely Gemini grades short-answer quizzes compared w
 
 | File | What's inside |
 | --- | --- |
-| [n8n workflow](BA808%20-%20Short%20Answer%20Grading%20%281%29.json) | Importable workflow for running and logging the benchmark |
+| [n8n workflow](BA808-Short-Answer-Grading.json) | Importable workflow for running and logging the benchmark |
 | [Golden dataset and results workbook](BA808%20Grading%20Benchmark%20-%20Golden%20Dataset%20%281%29.xlsx) | Gold cases, execution logs, formulas, and charts |
 | [Team memo](BA808%20Team%206%20-%20Memo.docx) | Project rationale, error analysis, and recommendations |
 
@@ -53,16 +53,14 @@ The figures below come from the workbook's **Calculations** tab and use agreemen
 
 ## Run the benchmark
 
-1. Import the workflow JSON into n8n and convert the workbook to a native Google Sheet.
+1. Import the workflow JSON into n8n and convert the workbook to a native Google Sheet. [n8n workflow import instructions](https://docs.n8n.io/build/manage-workflows/export-and-import/)
 2. Copy **Gold - Standardized quiz** to a tab named `golden_dataset`. For the 32-case standardized trial, keep cases `C01` through `C32` in that input tab. To try the hardest SQL test, use **Gold - JOIN difficulty 3** as the source instead.
 3. Create a blank `results_log` tab and copy the header row from **Results - Standardized quiz**. Use the header row only so new runs append to an empty log.
 4. Set up a Google service account credential in n8n. Give the service account edit access to the Google Sheet and permission to invoke Vertex AI in your Google Cloud project. Enable the Google Sheets and Vertex AI APIs and select your credential in **Read golden dataset**, **Grade with Gemini**, and **Write results_log**. [n8n Google service account setup](https://docs.n8n.io/integrations/builtin/credentials/google/service-account/)
-5. In **Run settings**, replace `spreadsheet_id` and `project_id`, set `model_id` and `location` to a supported model and location in your project, and set the input and output token rates for that model. The defaults in the export reflect the benchmark configuration.
+5. In **Run settings**, replace `YOUR_GOOGLE_SHEET_ID` with your spreadsheet ID and `your-google-cloud-project-id` with your Google Cloud project ID. Set `model_id` and `location` to a model and location your project supports. Set the input and output token rates for that model. The defaults in the export reflect the benchmark configuration.
 6. Set `case_filter` to `C01` for the standardized quiz or `C33` for the SQL JOIN test. Run the workflow manually. With both configurations enabled, check that `results_log` has two new rows. Set `case_filter` to `ALL` to run the selected dataset.
 
 The original-quiz dataset tab is a historical snapshot. To rerun it, restore the human-labeled `gold_score` column for all grade cases before using it as input. Escalation cases require a blank `gold_score`.
-
-Before publishing the workflow JSON, replace the original spreadsheet and cloud project IDs with placeholders and remove the exported credential references. Keep service account keys in n8n credentials. [n8n workflow export and import](https://docs.n8n.io/build/manage-workflows/export-and-import/)
 
 ## Team
 

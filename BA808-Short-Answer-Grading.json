@@ -14,7 +14,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Start with one case. Use ALL for the complete, labeled dataset.\nreturn [{json: {\n  spreadsheet_id: '1xb0phYFZy4BrDt2vqVXWvvuFqEwaRoP1XtEmq-bSDK8',\n  project_id: 'anji-tanji-is834-fall26',\n  model_id: 'gemini-3.8-flash',\n  location: 'global',\n  case_filter: 'ALL',\n  configurations: ['rubric', 'rubric_reference'],\n  run_number: 1,\n  input_usd_per_million: 0.75,\noutput_usd_per_million: 3.75\n}}];"
+        "jsCode": "// Start with one case. Use ALL for the complete, labeled dataset.\nreturn [{json: {\n  spreadsheet_id: 'YOUR_GOOGLE_SHEET_ID',\n  project_id: 'your-google-cloud-project-id',\n  model_id: 'gemini-3.8-flash',\n  location: 'global',\n  case_filter: 'ALL',\n  configurations: ['rubric', 'rubric_reference'],\n  run_number: 1,\n  input_usd_per_million: 0.75,\noutput_usd_per_million: 3.75\n}}];"
       },
       "id": "8377428b-8b2d-45cc-8e28-87f8135e78ad",
       "name": "Run settings",
@@ -47,13 +47,7 @@
       "position": [
         400,
         384
-      ],
-      "credentials": {
-        "googleApi": {
-          "id": "xc8lRosGhRHoXzqR",
-          "name": "njitanji-gcp-service-account"
-        }
-      }
+      ]
     },
     {
       "parameters": {
@@ -115,12 +109,6 @@
         1216,
         496
       ],
-      "credentials": {
-        "googleApi": {
-          "id": "xc8lRosGhRHoXzqR",
-          "name": "njitanji-gcp-service-account"
-        }
-      },
       "onError": "continueRegularOutput"
     },
     {
@@ -340,13 +328,7 @@
       "position": [
         1664,
         496
-      ],
-      "credentials": {
-        "googleApi": {
-          "id": "xc8lRosGhRHoXzqR",
-          "name": "njitanji-gcp-service-account"
-        }
-      }
+      ]
     },
     {
       "parameters": {},
@@ -474,12 +456,9 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "47b6c4cd-5549-4b48-84b3-2d2fa8c951e6",
   "meta": {
-    "templateCredsSetupCompleted": true,
-    "instanceId": "d02f91df7ec279cd83fbb6d88a302be8284127e10e7667c5b0b52955a9705950"
+    "templateCredsSetupCompleted": false
   },
   "nodeGroups": [],
-  "id": "0rp9WaGtmAhHGrwx",
   "tags": []
 }
